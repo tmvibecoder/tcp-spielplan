@@ -35,7 +35,7 @@ export const WINTER_2627_CATEGORIES = [
 
 // ── Tabellen / Standings ──
 
-export const WINTER_2627_STANDINGS_STAND = "25.11.2026";
+export const WINTER_2627_STANDINGS_STAND = "30.11.2026";
 
 export const WINTER_2627_STANDINGS: LeagueStandings[] = [
   // ── Herren 40 Bayernliga · Gr. 022 SU ──
@@ -138,14 +138,14 @@ export const WINTER_2627_STANDINGS: LeagueStandings[] = [
     teamLabel: "Damen 50",
     teamColor: "#fcd34d",
     leagueName: "Landesliga 1 · Gr. 054 SU",
-    ownRank: 1,
+    ownRank: 2,
     entries: [
-      { rank: 1, club: "TC Pliening", isOwnClub: true , points: "2:0", matchPoints: "5:1", sets: "11:2", crossResults: ["***", "0:0", "0:0", "0:0", "0:0", "5:1"] },
-      { rank: 2, club: "SV Helfendorf", isOwnClub: false, points: "2:0", matchPoints: "4:2", sets: "9:4", crossResults: ["0:0", "***", "0:0", "0:0", "4:2", "0:0"] },
-      { rank: 3, club: "ASV Glonn", isOwnClub: false, points: "1:1", matchPoints: "3:3", sets: "6:6", crossResults: ["0:0", "0:0", "***", "3:3", "0:0", "0:0"] },
-      { rank: 4, club: "TC Raschke Taufkirchen", isOwnClub: false, points: "1:1", matchPoints: "3:3", sets: "6:6", crossResults: ["0:0", "0:0", "3:3", "***", "0:0", "0:0"] },
-      { rank: 5, club: "MTV 1879 München", isOwnClub: false, points: "0:2", matchPoints: "2:4", sets: "4:9", crossResults: ["0:0", "2:4", "0:0", "0:0", "***", "0:0"] },
-      { rank: 6, club: "SV Lohhof", isOwnClub: false, points: "0:2", matchPoints: "1:5", sets: "2:11", crossResults: ["1:5", "0:0", "0:0", "0:0", "0:0", "***"] },
+      { rank: 1, club: "ASV Glonn", isOwnClub: false, points: "3:1", matchPoints: "9:3", sets: "18:7", crossResults: ["***", "0:0", "0:0", "3:3", "0:0", "6:0"] },
+      { rank: 2, club: "TC Pliening", isOwnClub: true , points: "2:0", matchPoints: "5:1", sets: "11:2", crossResults: ["0:0", "***", "0:0", "0:0", "0:0", "5:1"] },
+      { rank: 3, club: "SV Helfendorf", isOwnClub: false, points: "2:0", matchPoints: "4:2", sets: "9:4", crossResults: ["0:0", "0:0", "***", "2:3", "4:2", "0:0"] },
+      { rank: 4, club: "TC Raschke Taufkirchen", isOwnClub: false, points: "1:1", matchPoints: "3:3", sets: "6:6", crossResults: ["3:3", "0:0", "3:2", "***", "0:0", "0:0"] },
+      { rank: 5, club: "MTV 1879 München", isOwnClub: false, points: "0:2", matchPoints: "2:4", sets: "4:9", crossResults: ["0:0", "0:0", "2:4", "0:0", "***", "0:0"] },
+      { rank: 6, club: "SV Lohhof", isOwnClub: false, points: "0:4", matchPoints: "1:11", sets: "3:23", crossResults: ["0:6", "1:5", "0:0", "0:0", "0:0", "***"] },
     ],
   },
 ];
