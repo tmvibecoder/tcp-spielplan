@@ -13,7 +13,7 @@ export interface DataStand {
 }
 
 export const DATA_STAND: DataStand = {
-  crawledAt: "2026-11-30T04:53:46+01:00",
-  scope: "Damen 50 (Winter 2026/27)",
-  nextRun: {"at":"2026-12-01T01:00:00+01:00","reason":"Ergebnis 3 Tage nach Herren 40 – TC Grün-Weiß Gräfelfing (28.11.)"},
+  crawledAt: "2026-12-01T12:28:23+01:00",
+  scope: "Herren 40, Damen (Winter 2026/27)",
+  nextRun: {"at":"2026-12-02T01:00:00+01:00","reason":"Ergebnis 3 Tage nach Damen 50 – MTV 1879 München (29.11.)"},
 };
