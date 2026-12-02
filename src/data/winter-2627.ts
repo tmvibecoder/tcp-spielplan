@@ -35,7 +35,7 @@ export const WINTER_2627_CATEGORIES = [
 
 // ── Tabellen / Standings ──
 
-export const WINTER_2627_STANDINGS_STAND = "01.12.2026";
+export const WINTER_2627_STANDINGS_STAND = "02.12.2026";
 
 export const WINTER_2627_STANDINGS: LeagueStandings[] = [
   // ── Herren 40 Bayernliga · Gr. 022 SU ──
@@ -138,14 +138,14 @@ export const WINTER_2627_STANDINGS: LeagueStandings[] = [
     teamLabel: "Damen 50",
     teamColor: "#fcd34d",
     leagueName: "Landesliga 1 · Gr. 054 SU",
-    ownRank: 2,
+    ownRank: 3,
     entries: [
-      { rank: 1, club: "ASV Glonn", isOwnClub: false, points: "3:1", matchPoints: "9:3", sets: "18:7", crossResults: ["***", "0:0", "0:0", "3:3", "0:0", "6:0"] },
-      { rank: 2, club: "TC Pliening", isOwnClub: true , points: "2:0", matchPoints: "5:1", sets: "11:2", crossResults: ["0:0", "***", "0:0", "0:0", "0:0", "5:1"] },
-      { rank: 3, club: "SV Helfendorf", isOwnClub: false, points: "2:0", matchPoints: "4:2", sets: "9:4", crossResults: ["0:0", "0:0", "***", "2:3", "4:2", "0:0"] },
-      { rank: 4, club: "TC Raschke Taufkirchen", isOwnClub: false, points: "1:1", matchPoints: "3:3", sets: "6:6", crossResults: ["3:3", "0:0", "3:2", "***", "0:0", "0:0"] },
-      { rank: 5, club: "MTV 1879 München", isOwnClub: false, points: "0:2", matchPoints: "2:4", sets: "4:9", crossResults: ["0:0", "0:0", "2:4", "0:0", "***", "0:0"] },
-      { rank: 6, club: "SV Lohhof", isOwnClub: false, points: "0:4", matchPoints: "1:11", sets: "3:23", crossResults: ["0:6", "1:5", "0:0", "0:0", "0:0", "***"] },
+      { rank: 1, club: "ASV Glonn", isOwnClub: false, points: "3:1", matchPoints: "9:3", sets: "18:7", crossResults: ["***", "0:0", "0:0", "0:0", "3:3", "6:0"] },
+      { rank: 2, club: "SV Helfendorf", isOwnClub: false, points: "2:0", matchPoints: "4:2", sets: "9:4", crossResults: ["0:0", "***", "0:0", "4:2", "2:3", "0:0"] },
+      { rank: 3, club: "TC Pliening", isOwnClub: true , points: "2:2", matchPoints: "7:5", sets: "16:11", crossResults: ["0:0", "0:0", "***", "2:4", "0:0", "5:1"] },
+      { rank: 4, club: "MTV 1879 München", isOwnClub: false, points: "2:2", matchPoints: "6:6", sets: "13:14", crossResults: ["0:0", "2:4", "4:2", "***", "0:0", "0:0"] },
+      { rank: 5, club: "TC Raschke Taufkirchen", isOwnClub: false, points: "1:1", matchPoints: "3:3", sets: "6:6", crossResults: ["3:3", "3:2", "0:0", "0:0", "***", "0:0"] },
+      { rank: 6, club: "SV Lohhof", isOwnClub: false, points: "0:4", matchPoints: "1:11", sets: "3:23", crossResults: ["0:6", "0:0", "1:5", "0:0", "0:0", "***"] },
     ],
   },
 ];
@@ -195,7 +195,7 @@ export const WINTER_2627_MATCHES: WinterMatch[] = [
 
   // ── Damen 50 Landesliga 1 · Gr. 054 SU ──
   { teamId: "w27-damen50", date: "2026-10-18", time: "16:00", day: "So", home: "SV Lohhof",                   away: "TC Pliening",                 isHome: false,  mp: "1:5", sets: "2:11", games: "31:62", venue: "SV Lohhof", status: "played" },
-  { teamId: "w27-damen50", date: "2026-11-29", time: "15:00", day: "So", home: "MTV 1879 München",            away: "TC Pliening",                 isHome: false,  mp: "", sets: "", games: "", venue: "TennisBase Oberhaching", status: "open" },
+  { teamId: "w27-damen50", date: "2026-11-29", time: "15:00", day: "So", home: "MTV 1879 München",            away: "TC Pliening",                 isHome: false,  mp: "4:2", sets: "9:5", games: "50:41", venue: "TennisBase Oberhaching", status: "played" },
   { teamId: "w27-damen50", date: "2027-01-17", time: "15:00", day: "So", home: "ASV Glonn",                   away: "TC Pliening",                 isHome: false,  mp: "", sets: "", games: "", venue: "Tennishalle Riemerling", status: "open" },
   { teamId: "w27-damen50", date: "2027-02-06", time: "17:00", day: "Sa", home: "TC Pliening",                 away: "TC Raschke Taufkirchen",      isHome: true,   mp: "", sets: "", games: "", venue: "TC Kirchheim bei Mü.", status: "open" },
   { teamId: "w27-damen50", date: "2027-03-06", time: "17:00", day: "Sa", home: "TC Pliening",                 away: "SV Helfendorf",               isHome: true,   mp: "", sets: "", games: "", venue: "TC Kirchheim bei Mü.", status: "open" },
