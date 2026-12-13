@@ -35,7 +35,7 @@ export const WINTER_2627_CATEGORIES = [
 
 // ── Tabellen / Standings ──
 
-export const WINTER_2627_STANDINGS_STAND = "02.12.2026";
+export const WINTER_2627_STANDINGS_STAND = "13.12.2026";
 
 export const WINTER_2627_STANDINGS: LeagueStandings[] = [
   // ── Herren 40 Bayernliga · Gr. 022 SU ──
@@ -61,12 +61,12 @@ export const WINTER_2627_STANDINGS: LeagueStandings[] = [
     leagueName: "Bayernliga · Gr. 029 SU",
     ownRank: 1,
     entries: [
-      { rank: 1, club: "TC Pliening", isOwnClub: true , points: "2:0", matchPoints: "4:2", sets: "10:4", crossResults: ["***", "0:0", "0:0", "0:0", "0:0", "4:2"] },
-      { rank: 2, club: "GW Luitpoldpark München", isOwnClub: false, points: "1:1", matchPoints: "3:3", sets: "6:6", crossResults: ["0:0", "***", "3:3", "0:0", "0:0", "0:0"] },
-      { rank: 3, club: "TC Blutenburg München", isOwnClub: false, points: "1:1", matchPoints: "3:3", sets: "6:6", crossResults: ["0:0", "3:3", "***", "0:0", "0:0", "0:0"] },
-      { rank: 4, club: "TC Puchheim", isOwnClub: false, points: "1:1", matchPoints: "2:2", sets: "5:4", crossResults: ["0:0", "0:0", "0:0", "***", "2:2", "0:0"] },
+      { rank: 1, club: "TC Pliening", isOwnClub: true , points: "2:0", matchPoints: "4:2", sets: "10:4", crossResults: ["***", "0:0", "4:2", "0:0", "0:0", "0:0"] },
+      { rank: 2, club: "TC Blutenburg München", isOwnClub: false, points: "2:2", matchPoints: "6:6", sets: "12:12", crossResults: ["0:0", "***", "0:0", "3:3", "0:0", "3:3"] },
+      { rank: 3, club: "TC Grün-Weiß Gräfelfing", isOwnClub: false, points: "2:2", matchPoints: "6:6", sets: "12:15", crossResults: ["2:4", "0:0", "***", "0:0", "0:0", "4:2"] },
+      { rank: 4, club: "TC Puchheim", isOwnClub: false, points: "2:2", matchPoints: "5:5", sets: "11:10", crossResults: ["0:0", "3:3", "0:0", "***", "2:2", "0:0"] },
       { rank: 5, club: "TC Ottobrunn", isOwnClub: false, points: "1:1", matchPoints: "2:2", sets: "4:5", crossResults: ["0:0", "0:0", "0:0", "2:2", "***", "0:0"] },
-      { rank: 6, club: "TC Grün-Weiß Gräfelfing", isOwnClub: false, points: "0:2", matchPoints: "2:4", sets: "4:10", crossResults: ["2:4", "0:0", "0:0", "0:0", "0:0", "***"] },
+      { rank: 6, club: "GW Luitpoldpark München", isOwnClub: false, points: "1:3", matchPoints: "5:7", sets: "11:14", crossResults: ["0:0", "3:3", "2:4", "0:0", "0:0", "***"] },
     ],
   },
 
