@@ -50,7 +50,7 @@ if (!season.groups.length) {
   process.exit(1);
 }
 const seasonIdx = args.indexOf("--season");
-const filter = args.find((a, i) => !a.startsWith("--") && i !== seasonIdx + 1);
+const filter = args.find((a, i) => !a.startsWith("--") && (seasonIdx === -1 || i !== seasonIdx + 1));
 // --gegner: nur die Gruppen ohne TC Pliening (Spielerhistorie der Gegner, siehe seasons.mjs)
 const onlyGegner = args.includes("--gegner");
 const groups = (filter

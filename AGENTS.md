@@ -234,7 +234,8 @@ Spielterminen (`scripts/seasons.mjs`) und nennen beim Start, worauf sie wirken;
 ## Datenpflege in Kürze
 
 **Neue Ergebnisse:** `npm run gen:standings` zieht Tabellen **und** (im Winter-Layout)
-die Begegnungen selbst aus dem Crawl-Cache; verlegte Termine kommen mit. Sanity-Checks:
+die Begegnungen selbst aus dem Crawl-Cache; verlegte Termine kommen mit — seit 14.12.2026
+auch die noch **offener** Begegnungen (vorher nur gespielte). Sanity-Checks:
 Summe der Einzel-/Doppel-Siege = Endergebnis der Begegnung, Kreuztabellen-Zelle =
 Matchpunkte, Tabellen-Delta = Sätze/Spiele des neuen Berichts. Das `_STANDINGS_STAND`
 der Saison setzt der Generator; bei Hand-Änderungen selbst nachziehen.

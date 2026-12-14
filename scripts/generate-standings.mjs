@@ -11,7 +11,7 @@
 // Layout "summer": nur die Tabellen — die Ergebnisse im Spielplan leitet die App
 //   aus der Kreuztabelle ab (src/data/results.ts).
 // Layout "winter": zusätzlich jede Begegnung selbst (mp/sets/games/status und,
-//   bei Verlegung, date/time/day), weil dort Sätze und Spiele am Match hängen.
+//   bei Verlegung — auch noch offener Begegnungen — date/day), weil dort Sätze und Spiele am Match hängen.
 //
 // ACHTUNG: Ligen aus `keepLeagues` bleiben handgepflegt — dort weicht die
 // offizielle Tabelle bewusst von den Spielplan-Ergebnissen ab (der BTV streicht
@@ -120,7 +120,8 @@ for (const [league, data] of Object.entries(cache)) {
     continue;
   }
   for (const s of schedule) {
-    if (!/^\d+:\d+$/.test(s.mp) || s.mp === "0:0") continue;
+    // Gespielt = echtes Ergebnis. Offene Begegnungen werden nur auf Verlegung geprüft.
+    const played = /^\d+:\d+$/.test(s.mp) && s.mp !== "0:0";
     // Nur eigene Begegnungen stehen im Spielplan der App
     if (!/pliening/i.test(s.home) && !/pliening/i.test(s.away)) continue;
     const line = new RegExp(
@@ -132,12 +133,17 @@ for (const [league, data] of Object.entries(cache)) {
       console.log(`  ! ${league}: Begegnung ${s.home} – ${s.away} nicht im Spielplan gefunden`);
       continue;
     }
-    let updated = found[0]
-      .replace(/mp: "[^"]*"/, `mp: ${JSON.stringify(s.mp)}`)
-      .replace(/sets: "[^"]*"/, `sets: ${JSON.stringify(s.sets)}`)
-      .replace(/games: "[^"]*"/, `games: ${JSON.stringify(s.games)}`)
-      .replace(/status: "[^"]*"/, `status: "played"`);
-    // Verlegt? Datum/Tag aus dem Crawl übernehmen.
+    let updated = found[0];
+    if (played) {
+      updated = updated
+        .replace(/mp: "[^"]*"/, `mp: ${JSON.stringify(s.mp)}`)
+        .replace(/sets: "[^"]*"/, `sets: ${JSON.stringify(s.sets)}`)
+        .replace(/games: "[^"]*"/, `games: ${JSON.stringify(s.games)}`)
+        .replace(/status: "[^"]*"/, `status: "played"`);
+    }
+    // Verlegt? Datum/Tag aus dem Crawl übernehmen — auch bei noch offenen
+    // Begegnungen, sonst steht ein verschobenes Spiel am alten Termin (und der
+    // Wecker rechnet mit dem falschen Datum).
     if (s.date && !updated.includes(`date: "${s.date}"`)) {
       const day = WEEKDAY[new Date(`${s.date}T12:00:00`).getDay()];
       updated = updated
@@ -148,7 +154,7 @@ for (const [league, data] of Object.entries(cache)) {
     if (updated !== found[0]) {
       src = src.replace(found[0], updated);
       matchesChanged++;
-      console.log(`  + ${league}: ${s.home} – ${s.away} ${s.mp} (Sätze ${s.sets}, Spiele ${s.games})`);
+      if (played) console.log(`  + ${league}: ${s.home} – ${s.away} ${s.mp} (Sätze ${s.sets}, Spiele ${s.games})`);
     }
   }
 }
