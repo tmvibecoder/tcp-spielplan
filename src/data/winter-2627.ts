@@ -35,7 +35,7 @@ export const WINTER_2627_CATEGORIES = [
 
 // ── Tabellen / Standings ──
 
-export const WINTER_2627_STANDINGS_STAND = "13.12.2026";
+export const WINTER_2627_STANDINGS_STAND = "14.12.2026";
 
 export const WINTER_2627_STANDINGS: LeagueStandings[] = [
   // ── Herren 40 Bayernliga · Gr. 022 SU ──
@@ -59,14 +59,14 @@ export const WINTER_2627_STANDINGS: LeagueStandings[] = [
     teamLabel: "Herren 50",
     teamColor: "#06b6d4",
     leagueName: "Bayernliga · Gr. 029 SU",
-    ownRank: 1,
+    ownRank: 2,
     entries: [
-      { rank: 1, club: "TC Pliening", isOwnClub: true , points: "2:0", matchPoints: "4:2", sets: "10:4", crossResults: ["***", "0:0", "4:2", "0:0", "0:0", "0:0"] },
-      { rank: 2, club: "TC Blutenburg München", isOwnClub: false, points: "2:2", matchPoints: "6:6", sets: "12:12", crossResults: ["0:0", "***", "0:0", "3:3", "0:0", "3:3"] },
-      { rank: 3, club: "TC Grün-Weiß Gräfelfing", isOwnClub: false, points: "2:2", matchPoints: "6:6", sets: "12:15", crossResults: ["2:4", "0:0", "***", "0:0", "0:0", "4:2"] },
-      { rank: 4, club: "TC Puchheim", isOwnClub: false, points: "2:2", matchPoints: "5:5", sets: "11:10", crossResults: ["0:0", "3:3", "0:0", "***", "2:2", "0:0"] },
-      { rank: 5, club: "TC Ottobrunn", isOwnClub: false, points: "1:1", matchPoints: "2:2", sets: "4:5", crossResults: ["0:0", "0:0", "0:0", "2:2", "***", "0:0"] },
-      { rank: 6, club: "GW Luitpoldpark München", isOwnClub: false, points: "1:3", matchPoints: "5:7", sets: "11:14", crossResults: ["0:0", "3:3", "2:4", "0:0", "0:0", "***"] },
+      { rank: 1, club: "TC Ottobrunn", isOwnClub: false, points: "3:1", matchPoints: "6:4", sets: "12:10", crossResults: ["***", "4:2", "0:0", "0:0", "2:2", "0:0"] },
+      { rank: 2, club: "TC Pliening", isOwnClub: true , points: "2:2", matchPoints: "6:6", sets: "15:12", crossResults: ["2:4", "***", "0:0", "4:2", "0:0", "0:0"] },
+      { rank: 3, club: "TC Blutenburg München", isOwnClub: false, points: "2:2", matchPoints: "6:6", sets: "12:12", crossResults: ["0:0", "0:0", "***", "0:0", "3:3", "3:3"] },
+      { rank: 4, club: "TC Grün-Weiß Gräfelfing", isOwnClub: false, points: "2:2", matchPoints: "6:6", sets: "12:15", crossResults: ["0:0", "2:4", "0:0", "***", "0:0", "4:2"] },
+      { rank: 5, club: "TC Puchheim", isOwnClub: false, points: "2:2", matchPoints: "5:5", sets: "11:10", crossResults: ["2:2", "0:0", "3:3", "0:0", "***", "0:0"] },
+      { rank: 6, club: "GW Luitpoldpark München", isOwnClub: false, points: "1:3", matchPoints: "5:7", sets: "11:14", crossResults: ["0:0", "0:0", "3:3", "2:4", "0:0", "***"] },
     ],
   },
 
@@ -93,11 +93,11 @@ export const WINTER_2627_STANDINGS: LeagueStandings[] = [
     leagueName: "Südliga 2 · Gr. 129",
     ownRank: 4,
     entries: [
-      { rank: 1, club: "Polizei SV Haar", isOwnClub: false, points: "4:0", matchPoints: "9:3", sets: "19:9", crossResults: ["***", "0:0", "0:0", "4:2", "5:1"] },
-      { rank: 2, club: "TC Riemerling", isOwnClub: false, points: "2:0", matchPoints: "5:1", sets: "11:2", crossResults: ["0:0", "***", "0:0", "5:1", "0:0"] },
-      { rank: 3, club: "TC St.Emmeram München", isOwnClub: false, points: "2:0", matchPoints: "5:1", sets: "10:3", crossResults: ["0:0", "0:0", "***", "0:0", "5:1"] },
-      { rank: 4, club: "TC Pliening II", isOwnClub: true , points: "0:4", matchPoints: "3:9", sets: "6:20", crossResults: ["2:4", "1:5", "0:0", "***", "0:0"] },
-      { rank: 5, club: "ATSV Kirchseeon", isOwnClub: false, points: "0:4", matchPoints: "2:10", sets: "8:20", crossResults: ["1:5", "0:0", "1:5", "0:0", "***"] },
+      { rank: 1, club: "TC St.Emmeram München", isOwnClub: false, points: "4:0", matchPoints: "10:2", sets: "20:7", crossResults: ["***", "0:0", "5:1", "0:0", "5:1"] },
+      { rank: 2, club: "Polizei SV Haar", isOwnClub: false, points: "4:0", matchPoints: "9:3", sets: "19:9", crossResults: ["0:0", "***", "0:0", "4:2", "5:1"] },
+      { rank: 3, club: "TC Riemerling", isOwnClub: false, points: "2:2", matchPoints: "6:6", sets: "15:12", crossResults: ["1:5", "0:0", "***", "5:1", "0:0"] },
+      { rank: 4, club: "TC Pliening II", isOwnClub: true , points: "0:4", matchPoints: "3:9", sets: "6:20", crossResults: ["0:0", "2:4", "1:5", "***", "0:0"] },
+      { rank: 5, club: "ATSV Kirchseeon", isOwnClub: false, points: "0:4", matchPoints: "2:10", sets: "8:20", crossResults: ["1:5", "1:5", "0:0", "0:0", "***"] },
     ],
   },
 
@@ -140,11 +140,11 @@ export const WINTER_2627_STANDINGS: LeagueStandings[] = [
     leagueName: "Landesliga 1 · Gr. 054 SU",
     ownRank: 3,
     entries: [
-      { rank: 1, club: "ASV Glonn", isOwnClub: false, points: "3:1", matchPoints: "9:3", sets: "18:7", crossResults: ["***", "0:0", "0:0", "0:0", "3:3", "6:0"] },
-      { rank: 2, club: "SV Helfendorf", isOwnClub: false, points: "2:0", matchPoints: "4:2", sets: "9:4", crossResults: ["0:0", "***", "0:0", "4:2", "2:3", "0:0"] },
-      { rank: 3, club: "TC Pliening", isOwnClub: true , points: "2:2", matchPoints: "7:5", sets: "16:11", crossResults: ["0:0", "0:0", "***", "2:4", "0:0", "5:1"] },
-      { rank: 4, club: "MTV 1879 München", isOwnClub: false, points: "2:2", matchPoints: "6:6", sets: "13:14", crossResults: ["0:0", "2:4", "4:2", "***", "0:0", "0:0"] },
-      { rank: 5, club: "TC Raschke Taufkirchen", isOwnClub: false, points: "1:1", matchPoints: "3:3", sets: "6:6", crossResults: ["3:3", "3:2", "0:0", "0:0", "***", "0:0"] },
+      { rank: 1, club: "ASV Glonn", isOwnClub: false, points: "3:1", matchPoints: "9:3", sets: "18:7", crossResults: ["***", "3:3", "0:0", "0:0", "0:0", "6:0"] },
+      { rank: 2, club: "TC Raschke Taufkirchen", isOwnClub: false, points: "3:1", matchPoints: "6:5", sets: "15:10", crossResults: ["3:3", "***", "0:0", "3:2", "0:0", "0:0"] },
+      { rank: 3, club: "TC Pliening", isOwnClub: true , points: "2:2", matchPoints: "7:5", sets: "16:11", crossResults: ["0:0", "0:0", "***", "0:0", "2:4", "5:1"] },
+      { rank: 4, club: "SV Helfendorf", isOwnClub: false, points: "2:2", matchPoints: "6:5", sets: "13:13", crossResults: ["0:0", "2:3", "0:0", "***", "4:2", "0:0"] },
+      { rank: 5, club: "MTV 1879 München", isOwnClub: false, points: "2:2", matchPoints: "6:6", sets: "13:14", crossResults: ["0:0", "0:0", "4:2", "2:4", "***", "0:0"] },
       { rank: 6, club: "SV Lohhof", isOwnClub: false, points: "0:4", matchPoints: "1:11", sets: "3:23", crossResults: ["0:6", "0:0", "1:5", "0:0", "0:0", "***"] },
     ],
   },
@@ -154,14 +154,14 @@ export const WINTER_2627_STANDINGS: LeagueStandings[] = [
 export const WINTER_2627_MATCHES: WinterMatch[] = [
   // ── Herren 40 Bayernliga · Gr. 022 SU ──
   { teamId: "w27-herren40", date: "2026-10-17", time: "16:00", day: "Sa", home: "TC Pliening",                 away: "TSV Haunstetten",             isHome: true,   mp: "6:0", sets: "12:1", games: "69:31", venue: "Sporttraum Kirchheim", status: "played" },
-  { teamId: "w27-herren40", date: "2026-11-28", time: "16:00", day: "Sa", home: "TC Grün-Weiß Gräfelfing",     away: "TC Pliening",                 isHome: false,  mp: "", sets: "", games: "", venue: "TC Grün-Weiß Gräfelfing", status: "open" },
+  { teamId: "w27-herren40", date: "2027-01-10", time: "16:00", day: "So", home: "TC Grün-Weiß Gräfelfing",     away: "TC Pliening",                 isHome: false,  mp: "", sets: "", games: "", venue: "TC Grün-Weiß Gräfelfing", status: "open" },
   { teamId: "w27-herren40", date: "2026-12-19", time: "16:00", day: "Sa", home: "TC Pliening",                 away: "MTTC Iphitos München",        isHome: true,   mp: "", sets: "", games: "", venue: "Sporttraum Kirchheim", status: "open" },
   { teamId: "w27-herren40", date: "2027-01-30", time: "16:00", day: "Sa", home: "TC Pliening",                 away: "HC Wacker München",           isHome: true,   mp: "", sets: "", games: "", venue: "Sporttraum Kirchheim", status: "open" },
   { teamId: "w27-herren40", date: "2027-02-27", time: "16:00", day: "Sa", home: "TC Gauting",                  away: "TC Pliening",                 isHome: false,  mp: "", sets: "", games: "", venue: "TC Gauting", status: "open" },
 
   // ── Herren 50 Bayernliga · Gr. 029 SU ──
   { teamId: "w27-herren50", date: "2026-11-14", time: "16:00", day: "Sa", home: "TC Grün-Weiß Gräfelfing",     away: "TC Pliening",                 isHome: false,  mp: "2:4", sets: "4:10", games: "37:68", venue: "TC Grün-Weiß Gräfelfing", status: "played" },
-  { teamId: "w27-herren50", date: "2026-12-12", time: "16:00", day: "Sa", home: "TC Pliening",                 away: "TC Ottobrunn",                isHome: true,   mp: "", sets: "", games: "", venue: "Sporttraum Kirchheim", status: "open" },
+  { teamId: "w27-herren50", date: "2026-12-12", time: "16:00", day: "Sa", home: "TC Pliening",                 away: "TC Ottobrunn",                isHome: true,   mp: "2:4", sets: "5:8", games: "42:51", venue: "Sporttraum Kirchheim", status: "played" },
   { teamId: "w27-herren50", date: "2027-01-23", time: "16:00", day: "Sa", home: "TC Pliening",                 away: "TC Puchheim",                 isHome: true,   mp: "", sets: "", games: "", venue: "Sporttraum Kirchheim", status: "open" },
   { teamId: "w27-herren50", date: "2027-02-20", time: "16:00", day: "Sa", home: "TC Pliening",                 away: "GW Luitpoldpark München",     isHome: true,   mp: "", sets: "", games: "", venue: "Sporttraum Kirchheim", status: "open" },
   { teamId: "w27-herren50", date: "2027-03-13", time: "16:00", day: "Sa", home: "TC Blutenburg München",       away: "TC Pliening",                 isHome: false,  mp: "", sets: "", games: "", venue: "Tennis am See Karlsfeld", status: "open" },

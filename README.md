@@ -451,7 +451,8 @@ Montag und Mittwoch von selbst in der App). Wenn ja:
    Berichte, also auch die zwischenzeitlichen Gegnerspiele) und `crawl-meldelisten.mjs <groupid>`
    (Nachmeldungen);
 2. `gen:spielberichte`, `gen:standings --write` (Tabellen, Ergebnisse, **Verlegungen** —
-   die verlegten Termine kommen aus dem Widget-Spielplan mit), `check`; ein roter Check bricht ab;
+   die verlegten Termine kommen aus dem Widget-Spielplan mit, seit 14.12.2026 auch die noch offener
+   Begegnungen), `check`; ein roter Check bricht ab;
 3. `src/data/data-stand.ts` schreiben (Zeitpunkt, Umfang, nächster Lauf);
 4. Commit auf `bot/briefing-<Datum>`, **eigener Pull Request, sofortiger Squash-Merge**, dann
    `gh workflow run deploy.yml` — Merges mit dem `GITHUB_TOKEN` lösen keinen push-Workflow aus,

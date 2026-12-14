@@ -90,7 +90,8 @@ Jedes Skript nennt beim Start die Saison, auf die es wirkt, und lässt sich mit
    npm run gen:standings -- --write   # schreiben (setzt auch <PREFIX>_STANDINGS_STAND)
    ```
    Im **Winter-Layout** schreibt derselbe Lauf zusätzlich jede Begegnung selbst
-   (`mp`/`sets`/`games`, `status` auf `"played"`) und zieht verlegte Termine nach —
+   (`mp`/`sets`/`games`, `status` auf `"played"`) und zieht verlegte Termine nach (auch noch
+   offener Begegnungen: Datum und Wochentag, die Uhrzeit bleibt) —
    dort hängen Sätze und Spiele am Match, nicht nur in der Kreuztabelle.
    Achtung: Ligen aus `keepLeagues` (Sommer: Gr. 043 SU und Gr. 315) bleiben
    handgepflegt — zurückgezogene Mannschaften, die offizielle Tabelle weicht bewusst ab.
@@ -299,6 +300,13 @@ doppelt bleibt. Ebenso `layout` (Sommer = Ergebnisse nur in der Kreuztabelle) un
     aufbauen und den Frame neu holen.
 11. Vereins-Aliasse gelten **je Liga**: „VfB Forstinning (zurückgezogen)" nur in
     Gr. 315 — in Gr. 379 spielt derselbe Verein normal.
+12. **Gruppenfilter als erstes Argument** (`crawl-spielberichte.mjs <groupid> --force`) wurde
+    bis 14.12.2026 ignoriert — der Lauf crawlte dann alle Gruppen. Behoben in beiden Crawlern.
+13. **Cloud-Sitzung (Claude Code im Browser):** Der Crawl braucht dort
+    `CHROME_PATH=/opt/pw-browsers/chromium-*/chrome-linux64/chrome` und `CHROME_ARGS=--no-sandbox`
+    (läuft als root) sowie die Umgebung **„tcp-spielplan"**, die `btv.liga.nu`, `www.btv.de`,
+    `widget.btv.de` und `btv-prod.burdadigitalsystems.de` freigibt. Abgewiesene Tracking-Hosts
+    (matomo, doubleclick …) im Protokoll sind harmlos.
 
 ## Datenkonventionen (der Parser hält sie ein)
 

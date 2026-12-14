@@ -94,7 +94,8 @@ npm run check                      # Konsistenz prüfen
 ```
 
 Der Generator schreibt bei Winter-Saisons **Tabellen und Begegnungen**, bei
-Sommer-Saisons nur die Tabellen; verlegte Termine kommen mit. `standingsStand` setzt er
+Sommer-Saisons nur die Tabellen; verlegte Termine kommen mit — auch bei noch offenen
+Begegnungen (Datum und Wochentag; die Uhrzeit bleibt, der Crawl liefert keine). `standingsStand` setzt er
 selbst.
 
 **Sanity-Checks von Hand** (der Reihe nach, sie greifen ineinander):

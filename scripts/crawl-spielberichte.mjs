@@ -40,7 +40,7 @@ if (!season.groups.length) {
 }
 // Positionsargument = Filter auf leagueName/groupid; der Wert hinter --season nicht.
 const seasonIdx = args.indexOf("--season");
-const filter = args.find((a, i) => !a.startsWith("--") && i !== seasonIdx + 1);
+const filter = args.find((a, i) => !a.startsWith("--") && (seasonIdx === -1 || i !== seasonIdx + 1));
 // --gegner: nur die Gruppen ohne TC Pliening (Spielerhistorie der Gegner, siehe seasons.mjs)
 // --eigene: nur die Gruppen MIT TC Pliening (z. B. Kontroll-Crawl einer Saison mit --force)
 const onlyGegner = args.includes("--gegner");
