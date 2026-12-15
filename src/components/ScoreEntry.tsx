@@ -1,4 +1,4 @@
-import { useState, useCallback, useRef, useEffect } from "react";
+import { useState, useCallback, useRef } from "react";
 import type { Match, Team, IndividualMatch } from "../types";
 import { getSinglesCount, getDoublesCount } from "../data/team-format";
 import { computeWinner, needsThirdSet, isRegularSetComplete, isChampionsTiebreakComplete } from "../utils/score-helpers";
@@ -143,6 +143,8 @@ function showSet3(p: PositionData, isHome: boolean): boolean {
 }
 
 /** Collect all score input refs in order for Enter-to-next navigation */
+const INPUTS_PER_ROW = 6;
+
 function useScoreInputRefs() {
   const refs = useRef<(HTMLInputElement | null)[]>([]);
   const register = useCallback((index: number) => (el: HTMLInputElement | null) => {
@@ -182,9 +184,8 @@ export default function ScoreEntry({
   const oppShort = abbreviateClub(opponent);
 
   const { register, focusNext } = useScoreInputRefs();
-  // Global input index counter — reset each render
-  const inputIndexRef = useRef(0);
-  useEffect(() => { inputIndexRef.current = 0; });
+  // Jede Ergebniszeile hat feste Feldplätze (3 Sätze × 2 Felder) für „Enter → nächstes Feld";
+  // ausgeblendete Felder (Satz 3) bleiben leer und werden von focusNext übersprungen.
 
   const updateField = useCallback(
     (idx: number, field: keyof PositionData, value: string) => {
@@ -270,9 +271,6 @@ export default function ScoreEntry({
   const singles = positions.filter((p) => p.match_type === "singles");
   const doubles = positions.filter((p) => p.match_type === "doubles");
 
-  // Reset input index counter before rendering rows
-  inputIndexRef.current = 0;
-
   return (
     <div className="space-y-4">
       {/* Header with team names and live score */}
@@ -320,7 +318,7 @@ export default function ScoreEntry({
                 onClear={() => clearRow(posIdx)}
                 registerInput={register}
                 onEnter={focusNext}
-                inputIndexRef={inputIndexRef}
+                baseIndex={idx * INPUTS_PER_ROW}
               />
             );
           })}
@@ -348,7 +346,7 @@ export default function ScoreEntry({
                 onClear={() => clearRow(posIdx)}
                 registerInput={register}
                 onEnter={focusNext}
-                inputIndexRef={inputIndexRef}
+                baseIndex={(singles.length + idx) * INPUTS_PER_ROW}
               />
             );
           })}
@@ -445,7 +443,7 @@ function ScoreRow({
   onClear,
   registerInput,
   onEnter,
-  inputIndexRef,
+  baseIndex,
 }: {
   label: string;
   p: PositionData;
@@ -456,7 +454,7 @@ function ScoreRow({
   onClear: () => void;
   registerInput: (index: number) => (el: HTMLInputElement | null) => void;
   onEnter: (currentIndex: number) => void;
-  inputIndexRef: React.MutableRefObject<number>;
+  baseIndex: number;
 }) {
   const icon = winnerIcon(p, isHome);
   const hasData = !!(p.set1_tcp || p.set1_opp || p.set2_tcp || p.set2_opp || p.set3_tcp || p.set3_opp);
@@ -478,7 +476,7 @@ function ScoreRow({
         colorClass={setColor(p.set1_tcp, p.set1_opp, false)}
         registerInput={registerInput}
         onEnter={onEnter}
-        inputIndexRef={inputIndexRef}
+        startIndex={baseIndex}
       />
 
       {/* Set 2 */}
@@ -490,7 +488,7 @@ function ScoreRow({
         colorClass={setColor(p.set2_tcp, p.set2_opp, false)}
         registerInput={registerInput}
         onEnter={onEnter}
-        inputIndexRef={inputIndexRef}
+        startIndex={baseIndex + 2}
       />
 
       {/* Set 3 (only if 1:1 in sets) — Champions Tie-Break */}
@@ -504,7 +502,7 @@ function ScoreRow({
           isTiebreak
           registerInput={registerInput}
           onEnter={onEnter}
-          inputIndexRef={inputIndexRef}
+          startIndex={baseIndex + 4}
         />
       ) : null}
 
@@ -537,7 +535,7 @@ function SetInputPair({
   isTiebreak = false,
   registerInput,
   onEnter,
-  inputIndexRef,
+  startIndex,
 }: {
   tcpVal: string;
   oppVal: string;
@@ -547,10 +545,10 @@ function SetInputPair({
   isTiebreak?: boolean;
   registerInput: (index: number) => (el: HTMLInputElement | null) => void;
   onEnter: (currentIndex: number) => void;
-  inputIndexRef: React.MutableRefObject<number>;
+  startIndex: number;
 }) {
-  const tcpIdx = inputIndexRef.current++;
-  const oppIdx = inputIndexRef.current++;
+  const tcpIdx = startIndex;
+  const oppIdx = startIndex + 1;
 
   const handleKeyDown = (idx: number) => (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter") {

@@ -26,7 +26,7 @@ interface HeaderProps {
 const WEEKDAYS = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
 
 /** "2026-10-03T01:00:00+02:00" → "Sa 03.10.2026, 01:00 Uhr" (lokale Zeit des Geräts) */
-export function formatStand(iso: string): string {
+function formatStand(iso: string): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;
   const dd = String(d.getDate()).padStart(2, "0");
