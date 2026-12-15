@@ -13,7 +13,7 @@ export interface DataStand {
 }
 
 export const DATA_STAND: DataStand = {
-  crawledAt: "2026-12-13T10:55:58+01:00",
-  scope: "Herren 50 (Winter 2026/27)",
-  nextRun: {"at":"2026-12-15T01:00:00+01:00","reason":"Ergebnis 3 Tage nach Herren 50 – TC Ottobrunn (12.12.)"},
+  crawledAt: "2026-12-15T17:40:02+01:00",
+  scope: "Herren 40, Herren 50, Herren 30, Damen (Winter 2026/27)",
+  nextRun: {"at":"2026-12-19T01:00:00+01:00","reason":"Spieltag Herren 40 – MTTC Iphitos München"},
 };
