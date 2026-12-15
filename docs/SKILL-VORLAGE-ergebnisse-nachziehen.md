@@ -305,7 +305,8 @@ doppelt bleibt. Ebenso `layout` (Sommer = Ergebnisse nur in der Kreuztabelle) un
 13. **Cloud-Sitzung (Claude Code im Browser):** Der Crawl braucht dort
     `CHROME_PATH=/opt/pw-browsers/chromium-*/chrome-linux64/chrome` und `CHROME_ARGS=--no-sandbox`
     (läuft als root) sowie die Umgebung **„tcp-spielplan"**, die `btv.liga.nu`, `www.btv.de`,
-    `widget.btv.de` und `btv-prod.burdadigitalsystems.de` freigibt. Abgewiesene Tracking-Hosts
+    `widget.btv.de`, `btv-prod.burdadigitalsystems.de` und (für die Live-Prüfung) `tcp-spielplan.de`
+    freigibt. Abgewiesene Tracking-Hosts
     (matomo, doubleclick …) im Protokoll sind harmlos.
 
 ## Datenkonventionen (der Parser hält sie ein)
