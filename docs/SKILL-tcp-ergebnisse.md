@@ -5,7 +5,7 @@ description: Prüft für die Tennis-App tcp-spielplan.de (Repo tmvibecoder/tcp-s
 
 # BTV-Ergebnisse prüfen und auf tcp-spielplan.de nachziehen
 
-> Stand 09.10.2026 (Live-Checks mit Anmelde-Cookie). Diese Datei im Repo (`docs/SKILL-tcp-ergebnisse.md`) ist die Quelle des
+> Stand 15.12.2026. Diese Datei im Repo (`docs/SKILL-tcp-ergebnisse.md`) ist die Quelle des
 > Skills in der Claude-App — bei Änderungen dort den Text neu einfügen.
 
 ## Auftrag
@@ -44,6 +44,8 @@ Wecker-Lauf (GitHub schickt dann eine E-Mail). Zuerst nachsehen, ob der Wecker z
    Punkt-Quotient — „falsch" aussehende Reihenfolgen sind korrekt.
 7. **Die Saison gibt niemand an.** Die Skripte erkennen sie selbst (`npm run season` zeigt sie);
    `--season <id>` nur für Nachlesen einer beendeten Runde.
+8. **Kein Wecker-Lauf offen** (Actions-Reiter / `gh api repos/tmvibecoder/tcp-spielplan/actions/runs?status=in_progress`),
+   bevor Daten der laufenden Saison committet werden.
 
 ## Ablauf
 
@@ -60,6 +62,10 @@ curl -sL -A "Mozilla/5.0" "https://btv.liga.nu/cgi-bin/WebObjects/nuLigaDokument
 
 `-L` ist Pflicht (der Redirect hängt das `etag` an). **Nichts Neues → hier aufhören und melden.**
 
+Auch auf **Verlegungen** achten: Steht unter einer Begegnung „» ursprünglich am …", hat sie einen
+neuen Termin. Eine TCP-Begegnung, die laut Datendatei vorbei und `open` ist, ist meist verlegt —
+das ist auch „etwas Neues" und wird über Schritt 2 und 3 nachgezogen.
+
 ### 2. Spielberichte crawlen — nur für betroffene Gruppen
 
 ```
@@ -74,12 +80,20 @@ Meldelisten vorher `rm scripts/.meldelisten-cache-<saison>.json` (gefahrlos: Gru
 übernimmt der Generator aus dem Bestand). Braucht Google Chrome
 (`CHROME_PATH` überschreibbar) und `puppeteer-core`. Nie pauschal alles neu crawlen.
 
+Die Gruppennummer darf vorne stehen (`<groupid> --force`); bis 14.12.2026 wurde sie dort
+ignoriert und der Lauf crawlte **alle** Gruppen. Läuft ein Crawl auffällig lange und meldet
+„7 Gruppen", ist ein alter Stand ausgecheckt.
+
 ### 3. Tabellen und Begegnungen nachziehen
 
 ```
 npm run gen:standings              # Diff ansehen
 npm run gen:standings -- --write   # schreiben (Winter: Tabellen UND Begegnungen inkl. Verlegungen)
 ```
+
+Verlegungen kommen seit 14.12.2026 auch bei **noch offenen** Begegnungen mit (Datum und
+Wochentag; die Uhrzeit bleibt, der Crawl liefert keine). Die Ausgabe zeigt sie als
+`~ … verlegt auf <Datum>`. Danach Datum und Uhrzeit gegen das Spielplan-PDF gegenlesen.
 
 ### 4. Konsistenz prüfen (Pflicht vor jedem Commit)
 
@@ -94,11 +108,12 @@ Spielplan-Zeilen NICHT — bei Zweifeln Begegnungen je Team gegen Gruppengröße
 ### 5. Bauen und im Browser prüfen
 
 ```
-VITE_SUPABASE_URL=https://stub.supabase.co VITE_SUPABASE_ANON_KEY=stub npm run build
+npm run lint                       # muss 0 Fehler melden (seit 15.12.2026 sauber) — jeder Fehler ist neu
+npm run build                      # seit 09.10.2026 ohne Supabase-Env lauffähig
 npx vite preview --port 4517
 ```
 
-Ohne die Stub-Env crasht die App (weiße Seite). Im headless Chrome (Viewport 420×912) den Pfad
+Im headless Chrome (Viewport 420×912) den Pfad
 Spielplan → Begegnung → Spielbericht und Tabelle → Liga → Mannschaft durchklicken und die neuen
 Ergebnisse tatsächlich sehen; die Daten kommen per `fetch` aus `/data/…` (Netzwerkfehler = rot).
 
@@ -110,19 +125,38 @@ git push -u origin <branch>
 gh pr create --fill && gh pr merge <nr> --squash
 ```
 
+In der **Cloud-Sitzung** gehen `gh pr …` nicht (nur `gh api`): PR über
+`gh api repos/tmvibecoder/tcp-spielplan/pulls -f title=… -f head=<branch> -f base=main`, mergen über
+`gh api -X PUT repos/tmvibecoder/tcp-spielplan/pulls/<nr>/merge -f merge_method=squash`.
+Ist der Arbeits-Branch schon gemergt, **nicht force-pushen** (wird abgelehnt), sondern einen neuen
+Branch-Namen nehmen (`claude/<thema>-<zeitstempel>`).
+
 Warten, bis der Actions-Run auf `main` grün ist, dann prüfen — **die Daten liegen nicht im
 Bundle, sondern unter `/data`**:
 
 ```
-curl -sI https://tcp-spielplan.de/ | head -1          # muss 200 sein
+curl -sI https://tcp-spielplan.de/ | head -1          # muss 200 sein (Seite ist seit 10.10.2026 offen)
 curl -s https://tcp-spielplan.de/data/groups/<saison>/<liga-slug>.json | grep -c "<Nachname eines neuen Berichts>"
 curl -s https://tcp-spielplan.de/ | grep -oE 'assets/index-[^"]+\.js'     # Bundle-Hash nur zur Info
 ```
 
 Liga-Slug = Liganame klein, Umlaute aufgelöst, alles andere Bindestrich („Südliga 2 · Gr. 129" →
 `suedliga-2-gr-129`). Trifft der grep 0, ist der Deploy nicht durch — nicht „grün" melden.
-**Aber erst die erste Zeile prüfen:** Ohne gültiges Cookie kommt `302` (Weiterleitung zur
-Anmeldeseite), und der grep zählt dann immer 0 — das ist ein falsches Cookie, kein fehlender Deploy.
+Der Bundle-Hash muss sich gegenüber vor dem Merge **geändert** haben; mit dem lokalen Build
+stimmt er nicht unbedingt überein (der Server baut mit eigener Umgebung).
+
+## Cloud-Sitzung (Claude Code im Browser/in der App)
+
+- **Umgebung „tcp-spielplan" wählen.** Sie gibt `btv.liga.nu`, `www.btv.de`, `widget.btv.de`,
+  `btv-prod.burdadigitalsystems.de` und `tcp-spielplan.de` frei. In der Standard-Umgebung sind BTV
+  und Live-Seite gesperrt (`Host not in allowlist` / `[agent-proxy] … 403`).
+- **Chrome:** `export CHROME_PATH=$(ls -d /opt/pw-browsers/chromium-*/chrome-linux64/chrome | head -1)`
+  und `export CHROME_ARGS=--no-sandbox` (der Crawl läuft als root; ohne das Flag bricht Chrome mit
+  „Running as root without --no-sandbox" ab).
+- Abgewiesene **Tracking-Hosts** im Crawl-Protokoll (matomo.btv.de, doubleclick, quantserve …) und
+  `stub.supabase.co` sind harmlos — nicht freischalten.
+- Kein Worktree nötig: die Sitzung ist ein frischer Klon. Trotzdem vorher `git fetch origin main`
+  und auf einem Branch von `origin/main` arbeiten.
 
 ## Bekannte korrekte Ausnahmen — nicht reparieren
 
