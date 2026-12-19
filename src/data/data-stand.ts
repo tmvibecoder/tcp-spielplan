@@ -13,7 +13,7 @@ export interface DataStand {
 }
 
 export const DATA_STAND: DataStand = {
-  crawledAt: "2026-12-15T17:40:02+01:00",
-  scope: "Herren 40, Herren 50, Herren 30, Damen (Winter 2026/27)",
-  nextRun: {"at":"2026-12-19T01:00:00+01:00","reason":"Spieltag Herren 40 – MTTC Iphitos München"},
+  crawledAt: "2026-12-19T03:03:22+01:00",
+  scope: "Herren 40, Herren 30, Damen (Winter 2026/27)",
+  nextRun: {"at":"2026-12-20T01:00:00+01:00","reason":"Ergebnis 1 Tag nach Herren 40 – MTTC Iphitos München (19.12.)"},
 };
