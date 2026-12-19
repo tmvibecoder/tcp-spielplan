@@ -35,7 +35,7 @@ export const WINTER_2627_CATEGORIES = [
 
 // ── Tabellen / Standings ──
 
-export const WINTER_2627_STANDINGS_STAND = "14.12.2026";
+export const WINTER_2627_STANDINGS_STAND = "19.12.2026";
 
 export const WINTER_2627_STANDINGS: LeagueStandings[] = [
   // ── Herren 40 Bayernliga · Gr. 022 SU ──
@@ -77,11 +77,11 @@ export const WINTER_2627_STANDINGS: LeagueStandings[] = [
     leagueName: "Südliga 1 · Gr. 119",
     ownRank: 2,
     entries: [
-      { rank: 1, club: "TC Ramersdorf", isOwnClub: false, points: "3:1", matchPoints: "9:3", sets: "19:7", crossResults: ["***", "0:0", "3:3", "0:0", "0:0", "6:0"] },
+      { rank: 1, club: "TC Ramersdorf", isOwnClub: false, points: "5:1", matchPoints: "13:5", sets: "28:12", crossResults: ["***", "0:0", "3:3", "0:0", "4:2", "6:0"] },
       { rank: 2, club: "TC Pliening", isOwnClub: true , points: "3:1", matchPoints: "8:4", sets: "18:10", crossResults: ["0:0", "***", "0:0", "5:1", "3:3", "0:0"] },
       { rank: 3, club: "TC Thalkirchen München", isOwnClub: false, points: "3:1", matchPoints: "7:5", sets: "17:11", crossResults: ["3:3", "0:0", "***", "0:0", "4:2", "0:0"] },
       { rank: 4, club: "TS Jahn München II", isOwnClub: false, points: "2:2", matchPoints: "6:6", sets: "14:14", crossResults: ["0:0", "1:5", "0:0", "***", "0:0", "5:1"] },
-      { rank: 5, club: "SV Heimstetten", isOwnClub: false, points: "1:3", matchPoints: "5:7", sets: "10:17", crossResults: ["0:0", "3:3", "2:4", "0:0", "***", "0:0"] },
+      { rank: 5, club: "SV Heimstetten", isOwnClub: false, points: "1:5", matchPoints: "7:11", sets: "15:26", crossResults: ["2:4", "3:3", "2:4", "0:0", "***", "0:0"] },
       { rank: 6, club: "Ausstellungspark München", isOwnClub: false, points: "0:4", matchPoints: "1:11", sets: "3:22", crossResults: ["0:6", "0:0", "0:0", "1:5", "0:0", "***"] },
     ],
   },
