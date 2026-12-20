@@ -78,11 +78,11 @@ export const WINTER_2627_STANDINGS: LeagueStandings[] = [
     ownRank: 2,
     entries: [
       { rank: 1, club: "TC Ramersdorf", isOwnClub: false, points: "5:1", matchPoints: "13:5", sets: "28:12", crossResults: ["***", "0:0", "3:3", "0:0", "4:2", "6:0"] },
-      { rank: 2, club: "TC Pliening", isOwnClub: true , points: "3:1", matchPoints: "8:4", sets: "18:10", crossResults: ["0:0", "***", "0:0", "5:1", "3:3", "0:0"] },
+      { rank: 2, club: "TC Pliening", isOwnClub: true , points: "4:2", matchPoints: "11:7", sets: "25:16", crossResults: ["0:0", "***", "0:0", "5:1", "3:3", "3:3"] },
       { rank: 3, club: "TC Thalkirchen München", isOwnClub: false, points: "3:1", matchPoints: "7:5", sets: "17:11", crossResults: ["3:3", "0:0", "***", "0:0", "4:2", "0:0"] },
       { rank: 4, club: "TS Jahn München II", isOwnClub: false, points: "2:2", matchPoints: "6:6", sets: "14:14", crossResults: ["0:0", "1:5", "0:0", "***", "0:0", "5:1"] },
       { rank: 5, club: "SV Heimstetten", isOwnClub: false, points: "1:5", matchPoints: "7:11", sets: "15:26", crossResults: ["2:4", "3:3", "2:4", "0:0", "***", "0:0"] },
-      { rank: 6, club: "Ausstellungspark München", isOwnClub: false, points: "0:4", matchPoints: "1:11", sets: "3:22", crossResults: ["0:6", "0:0", "0:0", "1:5", "0:0", "***"] },
+      { rank: 6, club: "Ausstellungspark München", isOwnClub: false, points: "1:5", matchPoints: "4:14", sets: "9:29", crossResults: ["0:6", "3:3", "0:0", "1:5", "0:0", "***"] },
     ],
   },
 
@@ -108,8 +108,8 @@ export const WINTER_2627_STANDINGS: LeagueStandings[] = [
     leagueName: "Südliga 1 · Gr. 082",
     ownRank: 6,
     entries: [
-      { rank: 1, club: "WB Fideliopark München", isOwnClub: false, points: "2:0", matchPoints: "6:0", sets: "12:0", crossResults: ["***", "0:0", "0:0", "0:0", "6:0", "0:0"] },
-      { rank: 2, club: "STK Garching", isOwnClub: false, points: "2:0", matchPoints: "6:0", sets: "12:1", crossResults: ["0:0", "***", "0:0", "0:0", "0:0", "6:0"] },
+      { rank: 1, club: "WB Fideliopark München", isOwnClub: false, points: "3:1", matchPoints: "9:3", sets: "19:6", crossResults: ["***", "3:3", "0:0", "0:0", "6:0", "0:0"] },
+      { rank: 2, club: "STK Garching", isOwnClub: false, points: "3:1", matchPoints: "9:3", sets: "18:8", crossResults: ["3:3", "***", "0:0", "0:0", "0:0", "6:0"] },
       { rank: 3, club: "SC Freimann II", isOwnClub: false, points: "2:0", matchPoints: "5:1", sets: "10:7", crossResults: ["0:0", "0:0", "***", "5:1", "0:0", "0:0"] },
       { rank: 4, club: "TC Ismaning III", isOwnClub: false, points: "2:2", matchPoints: "5:7", sets: "16:14", crossResults: ["0:0", "0:0", "1:5", "***", "0:0", "4:2"] },
       { rank: 5, club: "TC Rot-Weiß Eschenried III", isOwnClub: false, points: "0:2", matchPoints: "0:6", sets: "0:12", crossResults: ["0:6", "0:0", "0:0", "0:0", "***", "0:0"] },
@@ -169,7 +169,7 @@ export const WINTER_2627_MATCHES: WinterMatch[] = [
   // ── Herren 30 Südliga 1 · Gr. 119 ──
   { teamId: "w27-herren30", date: "2026-10-10", time: "17:00", day: "Sa", home: "TC Pliening",                 away: "TS Jahn München II",          isHome: true,   mp: "5:1", sets: "11:4", games: "59:28", venue: "TSV Haar", status: "played" },
   { teamId: "w27-herren30", date: "2026-11-21", time: "16:00", day: "Sa", home: "SV Heimstetten",              away: "TC Pliening",                 isHome: false,  mp: "3:3", sets: "6:7", games: "49:55", venue: "Sporttraum Kirchheim", status: "played" },
-  { teamId: "w27-herren30", date: "2026-12-19", time: "17:00", day: "Sa", home: "Ausstellungspark München",    away: "TC Pliening",                 isHome: false,  mp: "", sets: "", games: "", venue: "Raschke Taufkirchen", status: "open" },
+  { teamId: "w27-herren30", date: "2026-12-19", time: "17:00", day: "Sa", home: "Ausstellungspark München",    away: "TC Pliening",                 isHome: false,  mp: "3:3", sets: "6:7", games: "51:50", venue: "Raschke Taufkirchen", status: "played" },
   { teamId: "w27-herren30", date: "2027-01-23", time: "17:00", day: "Sa", home: "TC Pliening",                 away: "TC Thalkirchen München",      isHome: true,   mp: "", sets: "", games: "", venue: "TC Kirchheim bei Mü.", status: "open" },
   { teamId: "w27-herren30", date: "2027-02-20", time: "17:00", day: "Sa", home: "TC Pliening",                 away: "TC Ramersdorf",               isHome: true,   mp: "", sets: "", games: "", venue: "TC Kirchheim bei Mü.", status: "open" },
 
