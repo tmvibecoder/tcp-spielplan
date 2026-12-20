@@ -447,6 +447,17 @@ eine TCP-Begegnung der laufenden Saison in **genau 7, 4 oder 0 Tagen** liegt —
 3 Tagen** lag (Ergebnis-Nachlauf, seit 08.10.2026: die Resultate des Wochenendes stehen so am
 Montag und Mittwoch von selbst in der App). Wenn ja:
 
+**Feste Ergebnis-Läufe (seit 20.12.2026, Wunsch von Thomas):** zusätzlich **So 12:00 + 22:00,
+Mo 12:00 + 22:00 und Di 06:00 Uhr Berlin** — dann liest der Wecker **alle Gruppen** der laufenden
+Saison ein (auch Begegnungen anderer Vereine, Nachholspiele, BTV-Korrekturen), unabhängig von den
+Abständen oben und vom „heute schon eingelesen". Je Termin zwei UTC-Crons (Winter +01:00,
+Sommer +02:00); `briefing-run.mjs` lässt nur den zur aktuellen Zeitverschiebung passenden arbeiten
+(`ERGEBNIS_SLOTS` im Skript und die Cron-Liste im Workflow müssen zusammenpassen). Ein Lauf über
+7 Gruppen dauert gut eine halbe Stunde (Timeout 60 Min.); GitHub startet geplante Läufe oft
+verspätet. Manuell: *Run workflow* mit Haken „Ergebnis-Lauf", lokal `--ergebnisse`.
+
+Ablauf eines Laufs:
+
 1. für die betroffenen Gruppen `crawl-spielberichte.mjs <groupid> --force` (neue und korrigierte
    Berichte, also auch die zwischenzeitlichen Gegnerspiele) und `crawl-meldelisten.mjs <groupid>`
    (Nachmeldungen);
@@ -463,7 +474,8 @@ den aktuellen Terminen neu. Fällt ein Lauf aus (BTV nicht erreichbar, Chrome-Ab
 bleibt der alte Datenstand live, und GitHub schickt die übliche **E-Mail über den fehlgeschlagenen
 Workflow** (Benachrichtigungen für Actions müssen im GitHub-Konto aktiv sein — Standard).
 Manuell auslösen: Actions → „Gegnerbriefing aktualisieren" → *Run workflow* (Haken „Lauf
-erzwingen" liest alle Gruppen mit Begegnungen ab heute ein). Lokal:
+erzwingen" liest alle Gruppen mit Begegnungen ab heute ein, Haken „Ergebnis-Lauf" alle Gruppen der
+Saison). Lokal:
 `node scripts/briefing-run.mjs --dry-run` zeigt Fälligkeit und nächsten Lauf, `--force` crawlt.
 
 Repo-Einstellung, die dafür nötig war (am 09.09.2026 gesetzt): *Settings → Actions → General →

@@ -29,6 +29,25 @@ const has = (f) => argv.includes(f);
 const DRY = has("--dry-run");
 const FORCE = has("--force") || process.env.FORCE === "true";
 const STAND_ONLY = has("--stand-only");
+// Ergebnis-Läufe (seit 20.12.2026, Wunsch des Auftraggebers): feste Zeiten
+// So 12:00 + 22:00, Mo 12:00 + 22:00, Di 06:00 Berlin — dann werden ALLE
+// Gruppen der laufenden Saison eingelesen (auch Begegnungen anderer Vereine,
+// Nachholspiele, BTV-Korrekturen), unabhängig von den 7/4/0/-1/-3-Abständen.
+// GitHub rechnet in UTC, deshalb je Termin zwei Crons (Winterzeit +01:00,
+// Sommerzeit +02:00); ein Lauf arbeitet nur, wenn sein Cron zur aktuellen
+// Berliner Zeitverschiebung passt. Manuell: --ergebnisse bzw. ERGEBNISSE=true.
+const ERGEBNIS_SLOTS = [
+  { day: 0, hour: 12 }, { day: 0, hour: 22 },
+  { day: 1, hour: 12 }, { day: 1, hour: 22 },
+  { day: 2, hour: 6 },
+];
+const ERGEBNIS_CRONS = {
+  "+01:00": ERGEBNIS_SLOTS.map((t) => `0 ${t.hour - 1} * * ${t.day}`),
+  "+02:00": ERGEBNIS_SLOTS.map((t) => `0 ${t.hour - 2} * * ${t.day}`),
+};
+const CRON = process.env.SCHEDULE ?? "";
+const ERGEBNIS_CRON = Object.values(ERGEBNIS_CRONS).flat().includes(CRON);
+let ERGEBNISSE = has("--ergebnisse") || process.env.ERGEBNISSE === "true" || ERGEBNIS_CRON;
 // Tage VOR einer TCP-Begegnung (Briefing) — und seit 08.10.2026 auch DANACH
 // (-1, -3): die Ergebnisse des Wochenendes stehen so am Montag bzw. Mittwoch
 // automatisch in der App, ohne dass jemand den Ergebnis-Skill anstoßen muss.
@@ -66,12 +85,22 @@ function output(kv) {
   if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, lines.join("\n") + "\n");
 }
 
+// Ergebnis-Cron: nur der Cron, der zur aktuellen Zeitverschiebung gehört, arbeitet.
+if (process.env.GITHUB_EVENT_NAME === "schedule" && ERGEBNIS_CRON) {
+  if (!(ERGEBNIS_CRONS[now.offset] ?? []).includes(CRON)) {
+    console.log(`Berlin ${now.iso}: Ergebnis-Cron "${CRON}" gehört zur anderen Zeitverschiebung — dieser Lauf tut nichts.`);
+    output({ ran: false, scope: "" });
+    process.exit(0);
+  }
+  console.log(`Berlin ${now.iso}: Ergebnis-Lauf (Cron "${CRON}") — alle Gruppen der Saison.`);
+}
+
 // Cron-Lauf: frühestens zur Berliner Stunde RUN_HOUR (der Winter-Cron um 23:00
 // UTC landet pünktlich um 00 Uhr — dann wartet er auf den zweiten Cron) und nur
 // einmal je Berliner Tag. Verspätete Läufe (GitHub verschiebt oft um Stunden)
 // arbeiten trotzdem; der jeweils zweite Lauf des Tages erkennt am Datenstand,
 // dass heute schon eingelesen wurde.
-if (process.env.GITHUB_EVENT_NAME === "schedule" && !FORCE) {
+if (process.env.GITHUB_EVENT_NAME === "schedule" && !FORCE && !ERGEBNISSE) {
   if (now.hour < RUN_HOUR) {
     console.log(`Berlin ${now.iso}: vor ${RUN_HOUR} Uhr — dieser Cron-Lauf tut nichts.`);
     output({ ran: false, scope: "" });
@@ -119,7 +148,7 @@ console.log(`${matches.length} TCP-Begegnungen in ${season.label}, heute ${now.d
 
 // ── Fälligkeit und nächster Lauf ────────────────────────────────────────────
 const due = matches.filter((m) => OFFSETS.includes(daysBetween(now.date, m.date)));
-const selected = FORCE ? matches.filter((m) => m.date >= now.date) : due;
+const selected = ERGEBNISSE ? matches : FORCE ? matches.filter((m) => m.date >= now.date) : due;
 
 let nextRun = null;
 for (const m of matches) {
@@ -134,6 +163,21 @@ for (const m of matches) {
         : `Ergebnis ${-off} Tag${off === -1 ? "" : "e"} nach ${m.label} – ${m.opponent} (${fmt(m.date).slice(0, 6)})`;
     if (!nextRun || at < nextRun.at) nextRun = { at, reason };
   }
+}
+
+// nächster fester Ergebnis-Lauf (nur solange die Saison noch TCP-Begegnungen hat
+// oder die letzte höchstens 3 Tage zurückliegt)
+const lastMatch = matches.at(-1)?.date;
+for (let i = 0; i <= 7 && lastMatch; i++) {
+  const d = addDays(now.date, i);
+  if (daysBetween(lastMatch, d) > 3) break;
+  const wd = new Date(`${d}T12:00:00Z`).getUTCDay();
+  const slots = ERGEBNIS_SLOTS.filter((t) => t.day === wd && (i > 0 || t.hour > now.hour)).sort((a, b) => a.hour - b.hour);
+  if (!slots.length) continue;
+  const h = String(slots[0].hour).padStart(2, "0");
+  const at = `${d}T${h}:00:00${berlin(new Date(`${d}T12:00:00Z`)).offset}`;
+  if (!nextRun || at < nextRun.at) nextRun = { at, reason: "Ergebnis-Lauf: alle Gruppen" };
+  break;
 }
 
 for (const m of due) console.log(`  fällig: ${m.label} – ${m.opponent} am ${WEEKDAY[new Date(m.date).getUTCDay()]} ${fmt(m.date)} (in ${daysBetween(now.date, m.date)} Tagen)`);

@@ -5,7 +5,7 @@ description: Prüft für die Tennis-App tcp-spielplan.de (Repo tmvibecoder/tcp-s
 
 # BTV-Ergebnisse prüfen und auf tcp-spielplan.de nachziehen
 
-> Stand 15.12.2026. Diese Datei im Repo (`docs/SKILL-tcp-ergebnisse.md`) ist die Quelle des
+> Stand 20.12.2026. Diese Datei im Repo (`docs/SKILL-tcp-ergebnisse.md`) ist die Quelle des
 > Skills in der Claude-App — bei Änderungen dort den Text neu einfügen.
 
 ## Auftrag
@@ -24,10 +24,15 @@ Crawler-Problemen `docs/SKILL-VORLAGE-ergebnisse-nachziehen.md` (Stolperfallen).
 ## Was der Wecker schon macht
 
 `.github/workflows/briefing.yml` crawlt die Gruppen jeder TCP-Begegnung automatisch 7, 4 und 0
-Tage davor **und 1 und 3 Tage danach** (Ergebnis-Nachlauf) und deployt per Bot-PR. Dieser Skill
-ist die wöchentliche Kontrolle und der Nachlauf für alles, was der Wecker nicht sieht:
-Begegnungen anderer Vereine in unseren Gruppen, Nachholspiele, Korrekturen des BTV, ein roter
-Wecker-Lauf (GitHub schickt dann eine E-Mail). Zuerst nachsehen, ob der Wecker zuletzt grün war:
+Tage davor **und 1 und 3 Tage danach** (Ergebnis-Nachlauf) und deployt per Bot-PR. Seit
+20.12.2026 liest er außerdem zu festen Zeiten **alle Gruppen** ein (So 12 + 22, Mo 12 + 22,
+Di 06 Uhr) — damit sind auch Begegnungen anderer Vereine, Nachholspiele und BTV-Korrekturen
+abgedeckt. Dieser Skill ist nur noch der Notfall: ein roter Wecker-Lauf (GitHub schickt dann
+eine E-Mail) oder ein Ergebnis, das sofort live soll — dann zuerst den Wecker von Hand starten
+(Actions → „Gegnerbriefing aktualisieren" → *Run workflow*, Haken „Ergebnis-Lauf").
+
+**Wo der Skill läuft:** nur in Claude Code auf Thomas' Mac (lokaler Checkout, Chrome für die
+Crawler). Aus einer Cloud-Sitzung sperrt der BTV den Zugriff („Access Denied", Stand 20.12.2026). Zuerst nachsehen, ob der Wecker zuletzt grün war:
 `gh run list --workflow briefing.yml --limit 5` und das ⋯-Menü der App („Datenstand").
 
 ## Harte Regeln

@@ -388,7 +388,7 @@ Alle sind Node-ESM-Skripte, laufen über `node scripts/<name>.mjs` bzw. die
 | `check-luecken.mjs` | Gemeldete der Gegner ohne jeden Einsatz in den Vorsaisons — Häufung unter den Top 6 = fehlende Gruppe (andere Altersklasse). |
 | `discover-groups.mjs` | groupids **beliebiger** Saisons (auch vergangener) aus dem btv.de-Gruppen-Such-Widget — Grundlage für die Historien-Saisons. `--clubs` sucht Gruppen der Gegner, `--klassen alle` alle Erwachsenenklassen. |
 | `vollcrawl-gegner.mjs` | Voll-Crawl zum Saisonwechsel: Gegner der laufenden Runde in allen Vorsaisons über alle Erwachsenenklassen suchen (`--discover`), eintragen (`--merge`), parallel crawlen (`--crawl`), erzeugen und prüfen (`--gen`), alles (`--all`). |
-| `briefing-run.mjs` | Der Wecker: Fälligkeit 7/4/0 Tage vor und 1/3 Tage nach einer TCP-Begegnung, Crawl der betroffenen Gruppen, Generatoren, Check, Datenstand (Abschnitt 13.4). |
+| `briefing-run.mjs` | Der Wecker: Fälligkeit 7/4/0 Tage vor und 1/3 Tage nach einer TCP-Begegnung, seit 20.12.2026 feste Ergebnis-Läufe über alle Gruppen (So/Mo 12+22, Di 06 Uhr), Crawl der betroffenen Gruppen, Generatoren, Check, Datenstand (Abschnitt 13.4). |
 | `check-names.mjs` | Spieler aus Berichten ohne Meldelisten-Eintrag (das sind Ersatzspieler, kein Fehler). |
 | `verify-parser.mjs` | Parser-Ausgabe gegen bekannte Daten diffen. |
 

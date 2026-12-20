@@ -115,7 +115,8 @@ anderen unberührt. **Commit immer mit `public/data`** — die JSON-Dateien sind
 
 Seit 10.09.2026 macht das der **Wecker** rund um jede TCP-Begegnung automatisch — 7, 4 und 0
 Tage davor und seit 08.10.2026 auch 1 und 3 Tage danach, sodass die Ergebnisse des Wochenendes
-montags von selbst live sind (Abschnitt 9). Von Hand ist es für Nachlesen, Gruppen ohne
+montags von selbst live sind (Abschnitt 9). Seit 20.12.2026 kommen feste Ergebnis-Läufe über
+**alle** Gruppen dazu: So 12 + 22 Uhr, Mo 12 + 22 Uhr, Di 06 Uhr. Von Hand ist es für Nachlesen, Gruppen ohne
 TCP-Begegnung und als wöchentliche Kontrolle (Skill `tcp-ergebnisse`) weiter nötig.
 
 ---

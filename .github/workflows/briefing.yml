@@ -19,10 +19,28 @@ on:
   schedule:
     - cron: "0 23 * * *"
     - cron: "0 0 * * *"
+    # Ergebnis-Läufe (seit 20.12.2026): So 12/22, Mo 12/22, Di 06 Uhr Berlin —
+    # liest ALLE Gruppen der Saison ein. Je Termin ein Winter- (+01:00) und ein
+    # Sommer-Cron (+02:00); briefing-run.mjs lässt nur den passenden arbeiten.
+    # Die Liste muss zu ERGEBNIS_SLOTS in scripts/briefing-run.mjs passen.
+    - cron: "0 11 * * 0"
+    - cron: "0 21 * * 0"
+    - cron: "0 11 * * 1"
+    - cron: "0 21 * * 1"
+    - cron: "0 5 * * 2"
+    - cron: "0 10 * * 0"
+    - cron: "0 20 * * 0"
+    - cron: "0 10 * * 1"
+    - cron: "0 20 * * 1"
+    - cron: "0 4 * * 2"
   workflow_dispatch:
     inputs:
       force:
         description: "Lauf erzwingen: alle Gruppen mit Begegnungen ab heute einlesen"
+        type: boolean
+        default: false
+      ergebnisse:
+        description: "Ergebnis-Lauf: alle Gruppen der laufenden Saison einlesen"
         type: boolean
         default: false
 
@@ -57,6 +75,8 @@ jobs:
           CHROME_PATH: /usr/bin/google-chrome
           CHROME_ARGS: "--no-sandbox --disable-dev-shm-usage"
           FORCE: ${{ inputs.force }}
+          ERGEBNISSE: ${{ inputs.ergebnisse }}
+          SCHEDULE: ${{ github.event.schedule }}
         run: node scripts/briefing-run.mjs
 
       - name: Änderungen als Bot-PR mergen und Deploy anstoßen
@@ -81,7 +101,7 @@ jobs:
           git push -u origin "$BRANCH"
           gh pr create --base main --head "$BRANCH" \
             --title "Briefing-Lauf: ${{ steps.run.outputs.scope }} [bot]" \
-            --body "Automatischer Wecker-Lauf um 01:00 Uhr Berlin. Eingelesen: ${{ steps.run.outputs.scope }}. Details im Workflow-Protokoll."
+            --body "Automatischer Wecker-Lauf (${{ github.event.schedule || 'manuell' }}). Eingelesen: ${{ steps.run.outputs.scope }}. Details im Workflow-Protokoll."
           gh pr merge "$BRANCH" --squash --delete-branch
           # Deploy explizit starten (GITHUB_TOKEN-Merges lösen keinen push-Workflow aus)
           gh workflow run deploy.yml --ref main

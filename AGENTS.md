@@ -90,7 +90,8 @@ Prüfpflichten und erlaubt keine Arbeiten außerhalb des Auftrags.
   Repositories von Thomas. Rückfragepflichtig bleiben **Datenverlust** und **Eingriffe
   in fremde Systeme**.
 - **Der Briefing-Wecker läuft automatisch** (`.github/workflows/briefing.yml`, täglich 01:00
-  Uhr Berlin; Freigabe des Auftraggebers vom 09.09.2026). Seine Bot-PRs (`bot/briefing-…`,
+  Uhr Berlin; Freigabe des Auftraggebers vom 09.09.2026; seit 20.12.2026 zusätzlich feste
+  Ergebnis-Läufe über alle Gruppen So 12/22, Mo 12/22, Di 06 Uhr). Seine Bot-PRs (`bot/briefing-…`,
   Commit-Suffix `[bot]`) mergen sich selbst und stoßen den Deploy an — nicht von Hand
   eingreifen, nicht parallel Daten der laufenden Saison committen, während ein Lauf offen ist
   (Actions-Reiter prüfen). Läuft er rot, steht der Grund im Protokoll; Rezept in
@@ -175,6 +176,7 @@ node scripts/vollcrawl-gegner.mjs --all   # Saisonwechsel: alle Gegner, alle Erw
 npm run season:new -- --discover-only    # Mannschaften + groupids einer neuen Runde
 node scripts/discover-groups.mjs --season "Winter 2025/2026"   # groupids JEDER Runde (auch alte)
 node scripts/briefing-run.mjs --dry-run   # Wecker: was wäre heute fällig, wann der nächste Lauf?
+node scripts/briefing-run.mjs --dry-run --ergebnisse   # Ergebnis-Lauf: alle Gruppen der Saison
 ```
 
 **Die Saison gibt niemand an.** Alle Skripte erkennen sie aus den eingetragenen
@@ -215,7 +217,7 @@ Spielterminen (`scripts/seasons.mjs`) und nennen beim Start, worauf sie wirken;
 | **Kaderliste** (überall dieselbe), LK-Grafiken, Einsatz-Matrix, gemeinsame Bausteine | `src/components/RosterTable.tsx`, `LkProfile.tsx`, `EinsatzMatrix.tsx`, `KaderBits.tsx`; Helfer in `src/data/kader.ts` |
 | Vereinskader (⋯-Menü): wer ist in welcher eigenen Mannschaft gemeldet | `src/components/Vereinskader.tsx` (lazy), lädt über `useGroups` in `src/data/store.ts` |
 | LK-Abzeichen (überall gleich) | `src/components/LkBadge.tsx` |
-| **Wecker**: Fälligkeit 7/4/0 Tage vor und 1/3 Tage nach jeder TCP-Begegnung, Crawl, Datenstand | `scripts/briefing-run.mjs` + `.github/workflows/briefing.yml` |
+| **Wecker**: Fälligkeit 7/4/0 Tage vor und 1/3 Tage nach jeder TCP-Begegnung, feste Ergebnis-Läufe (So/Mo 12+22, Di 06), Crawl, Datenstand | `scripts/briefing-run.mjs` + `.github/workflows/briefing.yml` |
 | **Voll-Crawl zum Saisonwechsel** (alle Gegner, alle Erwachsenenklassen, Vorsaisons) | `scripts/vollcrawl-gegner.mjs` |
 | groupids beliebiger (auch alter) Saisons aus dem btv.de-Archiv | `scripts/discover-groups.mjs` |
 | Crawler + Generatoren | `scripts/crawl-meldelisten.mjs`, `crawl-spielberichte.mjs`, `parse-spielbericht.mjs`, **`generate-data.mjs`** (Aufrufer: `generate-spielberichte.mjs`, `generate-meldelisten.mjs`), `generate-standings.mjs` |
