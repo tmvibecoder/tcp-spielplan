@@ -35,7 +35,7 @@ export const WINTER_2627_CATEGORIES = [
 
 // ── Tabellen / Standings ──
 
-export const WINTER_2627_STANDINGS_STAND = "20.12.2026";
+export const WINTER_2627_STANDINGS_STAND = "22.12.2026";
 
 export const WINTER_2627_STANDINGS: LeagueStandings[] = [
   // ── Herren 40 Bayernliga · Gr. 022 SU ──
@@ -49,8 +49,8 @@ export const WINTER_2627_STANDINGS: LeagueStandings[] = [
       { rank: 2, club: "TC Pliening", isOwnClub: true , points: "3:1", matchPoints: "9:3", sets: "19:8", crossResults: ["3:3", "***", "0:0", "0:0", "0:0", "6:0"] },
       { rank: 3, club: "TC Gauting", isOwnClub: false, points: "4:2", matchPoints: "11:7", sets: "23:19", crossResults: ["1:5", "0:0", "***", "6:0", "4:2", "0:0"] },
       { rank: 4, club: "TC Grün-Weiß Gräfelfing", isOwnClub: false, points: "2:2", matchPoints: "6:6", sets: "14:12", crossResults: ["0:0", "0:0", "0:6", "***", "6:0", "0:0"] },
-      { rank: 5, club: "HC Wacker München", isOwnClub: false, points: "0:4", matchPoints: "2:10", sets: "7:21", crossResults: ["0:0", "0:0", "2:4", "0:6", "***", "0:0"] },
-      { rank: 6, club: "TSV Haunstetten", isOwnClub: false, points: "0:4", matchPoints: "0:12", sets: "1:24", crossResults: ["0:6", "0:6", "0:0", "0:0", "0:0", "***"] },
+      { rank: 5, club: "HC Wacker München", isOwnClub: false, points: "2:4", matchPoints: "8:10", sets: "19:24", crossResults: ["0:0", "0:0", "2:4", "0:6", "***", "6:0"] },
+      { rank: 6, club: "TSV Haunstetten", isOwnClub: false, points: "0:6", matchPoints: "0:18", sets: "4:36", crossResults: ["0:6", "0:6", "0:0", "0:0", "0:6", "***"] },
     ],
   },
 
@@ -77,12 +77,12 @@ export const WINTER_2627_STANDINGS: LeagueStandings[] = [
     leagueName: "Südliga 1 · Gr. 119",
     ownRank: 2,
     entries: [
-      { rank: 1, club: "TC Ramersdorf", isOwnClub: false, points: "5:1", matchPoints: "13:5", sets: "28:12", crossResults: ["***", "0:0", "3:3", "0:0", "4:2", "6:0"] },
-      { rank: 2, club: "TC Pliening", isOwnClub: true , points: "4:2", matchPoints: "11:7", sets: "25:16", crossResults: ["0:0", "***", "0:0", "5:1", "3:3", "3:3"] },
-      { rank: 3, club: "TC Thalkirchen München", isOwnClub: false, points: "3:1", matchPoints: "7:5", sets: "17:11", crossResults: ["3:3", "0:0", "***", "0:0", "4:2", "0:0"] },
-      { rank: 4, club: "TS Jahn München II", isOwnClub: false, points: "2:2", matchPoints: "6:6", sets: "14:14", crossResults: ["0:0", "1:5", "0:0", "***", "0:0", "5:1"] },
-      { rank: 5, club: "SV Heimstetten", isOwnClub: false, points: "1:5", matchPoints: "7:11", sets: "15:26", crossResults: ["2:4", "3:3", "2:4", "0:0", "***", "0:0"] },
-      { rank: 6, club: "Ausstellungspark München", isOwnClub: false, points: "1:5", matchPoints: "4:14", sets: "9:29", crossResults: ["0:6", "3:3", "0:0", "1:5", "0:0", "***"] },
+      { rank: 1, club: "TC Ramersdorf", isOwnClub: false, points: "5:1", matchPoints: "13:5", sets: "28:12", crossResults: ["***", "0:0", "0:0", "3:3", "4:2", "6:0"] },
+      { rank: 2, club: "TC Pliening", isOwnClub: true , points: "4:2", matchPoints: "11:7", sets: "25:16", crossResults: ["0:0", "***", "5:1", "0:0", "3:3", "3:3"] },
+      { rank: 3, club: "TS Jahn München II", isOwnClub: false, points: "4:2", matchPoints: "11:7", sets: "24:17", crossResults: ["0:0", "1:5", "***", "5:1", "0:0", "5:1"] },
+      { rank: 4, club: "TC Thalkirchen München", isOwnClub: false, points: "3:3", matchPoints: "8:10", sets: "20:21", crossResults: ["3:3", "0:0", "1:5", "***", "4:2", "0:0"] },
+      { rank: 5, club: "SV Heimstetten", isOwnClub: false, points: "1:5", matchPoints: "7:11", sets: "15:26", crossResults: ["2:4", "3:3", "0:0", "2:4", "***", "0:0"] },
+      { rank: 6, club: "Ausstellungspark München", isOwnClub: false, points: "1:5", matchPoints: "4:14", sets: "9:29", crossResults: ["0:6", "3:3", "1:5", "0:0", "0:0", "***"] },
     ],
   },
 
@@ -110,9 +110,9 @@ export const WINTER_2627_STANDINGS: LeagueStandings[] = [
     entries: [
       { rank: 1, club: "WB Fideliopark München", isOwnClub: false, points: "3:1", matchPoints: "9:3", sets: "19:6", crossResults: ["***", "3:3", "0:0", "0:0", "6:0", "0:0"] },
       { rank: 2, club: "STK Garching", isOwnClub: false, points: "3:1", matchPoints: "9:3", sets: "18:8", crossResults: ["3:3", "***", "0:0", "0:0", "0:0", "6:0"] },
-      { rank: 3, club: "SC Freimann II", isOwnClub: false, points: "2:0", matchPoints: "5:1", sets: "10:7", crossResults: ["0:0", "0:0", "***", "5:1", "0:0", "0:0"] },
+      { rank: 3, club: "SC Freimann II", isOwnClub: false, points: "3:1", matchPoints: "8:4", sets: "16:15", crossResults: ["0:0", "0:0", "***", "5:1", "3:3", "0:0"] },
       { rank: 4, club: "TC Ismaning III", isOwnClub: false, points: "2:2", matchPoints: "5:7", sets: "16:14", crossResults: ["0:0", "0:0", "1:5", "***", "0:0", "4:2"] },
-      { rank: 5, club: "TC Rot-Weiß Eschenried III", isOwnClub: false, points: "0:2", matchPoints: "0:6", sets: "0:12", crossResults: ["0:6", "0:0", "0:0", "0:0", "***", "0:0"] },
+      { rank: 5, club: "TC Rot-Weiß Eschenried III", isOwnClub: false, points: "1:3", matchPoints: "3:9", sets: "8:18", crossResults: ["0:6", "0:0", "3:3", "0:0", "***", "0:0"] },
       { rank: 6, club: "TC Pliening", isOwnClub: true , points: "0:4", matchPoints: "2:10", sets: "5:21", crossResults: ["0:0", "0:6", "0:0", "2:4", "0:0", "***"] },
     ],
   },
